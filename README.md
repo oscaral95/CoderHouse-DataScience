@@ -1,5 +1,5 @@
 [README.md](https://github.com/user-attachments/files/35647946/README.md)
-# 🛒 RetailPro — Base de Datos Relacional (`Ventas_Tech_DB`)
+# TechStore — Base de Datos Relacional (`Ventas_Tech_DB`)
 
 **Módulo 3 · Pre-entrega: Script SQL para esquema normalizado y datos iniciales**
 
