@@ -86,10 +86,28 @@ REVOKE SELECT ON Ventas FROM usuario_analista;
 
 -- ENTREGABLE 3
 
+-- Motor utilizado: SQL Server (SSMS)
+-- Pre-entrega M3: Script SQL para esquema normalizado y datos iniciales (Ventas_Tech_DB)
+
+-- ============================================================================
+-- 0. CREACIÓN Y SELECCIÓN DE LA BASE DE DATOS
+-- ============================================================================
+
+CREATE DATABASE Ventas_Tech_DB;
+
+USE Ventas_Tech_DB;
+
+-- ============================================================================
+-- 1. DROP TABLES (Orden inverso a dependencias para permitir re-ejecución)
+-- ============================================================================
 DROP TABLE IF EXISTS Ventas;
 DROP TABLE IF EXISTS Productos;
 DROP TABLE IF EXISTS Clientes;
 DROP TABLE IF EXISTS Categorias;
+
+-- ============================================================================
+-- 2. CREATE TABLES (DDL - Primero dimensiones, luego tabla de hechos)
+-- ============================================================================
 
 -- Tabla Categorias
 CREATE TABLE Categorias (
@@ -130,6 +148,10 @@ CREATE TABLE Ventas (
     FOREIGN KEY (id_producto) REFERENCES Productos(id_producto)
 );
 
+-- ============================================================================
+-- 3. INSERT DATA (DML - Carga de los 25 registros iniciales en orden lógico)
+-- ============================================================================
+
 -- 3.1 Categorias (4 registros)
 INSERT INTO Categorias (id_categoria, nombre_categoria, descripcion) VALUES
 (1, 'Computación', 'Laptops, PCs y monitores'),
@@ -167,7 +189,11 @@ INSERT INTO Ventas (id_venta, id_cliente, id_producto, cantidad, precio_unitario
 (9, 4, 4, 1, 120.00, '2024-03-14'),
 (10, 5, 3, 2, 450.00, '2024-03-15');
 
-SELECT * FROM categorias;
-SELECT * FROM clientes;
-SELECT * FROM productos;
-SELECT * FROM ventas;
+
+-- ============================================================================
+-- 4. VALIDACIÓN DE CARGA (Debe devolver 4, 5, 6 y 10 filas respectivamente)
+-- ============================================================================
+SELECT * FROM Categorias;
+SELECT * FROM Clientes;
+SELECT * FROM Productos;
+SELECT * FROM Ventas;
